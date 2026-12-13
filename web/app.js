@@ -93,7 +93,38 @@
       (a, b) => b.ids.length - a.ids.length || a.title.localeCompare(b.title),
     );
   }
+  // Los dos escenarios de seis rasgos comparten los mismos contrastes principales.
+  function explicarEjes(meta, variance) {
+    const porcentaje = (v) => (100 * v).toFixed(2).replace(".", ",") + " %";
+    const ejes =
+      meta.features.length === 6
+        ? [
+            "Contrasta las canciones de mayor energía con las de sonido más acústico.",
+            "Destaca la facilidad para bailar y la valencia, que estima cuán positiva suena la música.",
+            "Refleja sobre todo el tempo. También influye cuánto predomina la música instrumental.",
+          ]
+        : [
+            "Contrasta la energía y el volumen con el carácter acústico de la canción.",
+            "Destaca la facilidad para bailar y la valencia, que estima cuán positiva suena la música.",
+            "Refleja sobre todo la presencia de voz hablada y los indicios de público en la grabación.",
+          ];
+    $("axesBody").innerHTML = `
+      <dl>${ejes
+        .map(
+          (texto, i) => `
+        <dt>PC${i + 1} · ${porcentaje(meta.pcaExplained[i])}</dt>
+        <dd>${texto}</dd>`,
+        )
+        .join("")}</dl>
+      <p>Con las <strong>${meta.features.length} variables</strong> de este modelo,
+      los tres ejes conservan el <strong>${porcentaje(variance)}</strong> de la
+      variación total entre canciones. Cada porcentaje indica cuánto aporta ese eje.</p>`;
+    $("axesOpen").disabled = false;
+  }
+  $("axesOpen").onclick = () => $("axesDialog").showModal();
+  $("axesClose").onclick = () => $("axesDialog").close();
   async function activar(id) {
+    $("axesOpen").disabled = true;
     $("config").disabled = true;
     $("message").textContent = "Cargando configuración…";
     const meta = configs.find((m) => m.id === id);
@@ -154,6 +185,7 @@
     trackList = [...D.tracks].sort((a, b) => b.popularity - a.popularity);
     muestra = D.tracks.filter((t, i) => i % 15 === 0);
     const variance = meta.pcaExplained.reduce((a, b) => a + b, 0);
+    explicarEjes(meta, variance);
     $("totalTracks").textContent = fmt(D.tracks.length);
     $("totalClusters").textContent = D.clusters.length;
     $("variance").textContent = (variance * 100).toFixed(1) + " %";
@@ -662,7 +694,8 @@
     if (
       e.key === "/" &&
       !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName) &&
-      !$("methodDialog").open
+      !$("methodDialog").open &&
+      !$("axesDialog").open
     ) {
       e.preventDefault();
       $("search").focus();
