@@ -2,5 +2,12 @@
 dataset.csv
 __pycache__/
 .ipynb_checkpoints/
-build/
 *.pyc
+node_modules/
+build/*
+!build/km*.json.gz
+!build/gm*.json.gz
+!build/modelos.json.gz
+!build/pca*.json.gz
+!build/album[69].json.gz
+!build/album6f.json.gz
