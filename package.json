@@ -1,0 +1,11 @@
+{
+  "name": "sonusmap-tests",
+  "private": true,
+  "scripts": {
+    "test": "node tests/interfaz.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "jsdom": "31.3.0"
+  }
+}
