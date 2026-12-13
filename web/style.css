@@ -353,6 +353,40 @@ h2 {
 .map-top h2 {
   font-size: 15px;
 }
+#axesOpen {
+  width: 26px;
+  height: 26px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: var(--pale);
+  color: var(--green);
+  font: 700 14px var(--font);
+  vertical-align: middle;
+}
+#axesOpen:hover,
+#axesOpen:focus-visible {
+  background: var(--green);
+  color: white;
+}
+#axesDialog p {
+  color: #42584c;
+  font-size: 14px;
+  line-height: 1.55;
+}
+#axesBody dl {
+  background: var(--pale);
+  border-radius: 9px;
+  padding: 6px 16px;
+}
+#axesBody dt {
+  font-weight: 700;
+  color: var(--green);
+  margin-top: 10px;
+}
+#axesBody dd {
+  margin: 4px 0 12px;
+  line-height: 1.5;
+}
 .map-top h2 span {
   font-size: 10px;
   font-family: var(--font);

@@ -107,7 +107,20 @@
           <div class="map-top">
             <div>
               <span class="eyebrow">ESPACIO DE SIMILITUD</span>
-              <h2>Mapa del catálogo <span id="mapCount"></span></h2>
+              <h2>
+                Mapa del catálogo
+                <button
+                  id="axesOpen"
+                  aria-label="¿Qué significan PC1, PC2 y PC3?"
+                  title="Cómo leer los ejes del mapa"
+                  aria-haspopup="dialog"
+                  aria-controls="axesDialog"
+                  disabled
+                >
+                  ?
+                </button>
+                <span id="mapCount"></span>
+              </h2>
             </div>
             <span class="data-badge"
               ><span class="live-dot"></span> Datos reales</span
@@ -174,6 +187,30 @@
         >
       </footer>
     </main>
+    <dialog id="axesDialog" aria-labelledby="axesTitle">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">GUÍA DEL MAPA 3D</div>
+          <h2 id="axesTitle">¿Qué significan PC1, PC2 y PC3?</h2>
+        </div>
+        <button id="axesClose" aria-label="Cerrar guía del mapa" autofocus>
+          ×
+        </button>
+      </div>
+      <p>
+        PC significa <strong>componente principal</strong>. Para dibujar cada
+        canción en tres dimensiones, el análisis de componentes principales
+        (PCA) combina sus rasgos musicales en tres ejes. PC1 recoge la mayor
+        variación entre canciones. PC2 y PC3 recogen otras diferencias.
+      </p>
+      <div id="axesBody"></div>
+      <p>
+        <strong>¿Dos puntos cercanos suenan parecido?</strong> Es una pista. Al
+        reducir las dimensiones, algunas canciones parecen más cercanas de lo
+        que son. Los grupos y la dispersión de cada álbum se calculan con los
+        rasgos originales estandarizados, antes de dibujar el mapa.
+      </p>
+    </dialog>
     <dialog id="methodDialog">
       <div class="dialog-head">
         <div>

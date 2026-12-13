@@ -30,6 +30,8 @@ En Windows usar `py -3.14 -m venv .venv` y `.venv\Scripts\Activate.ps1`. La prim
 
 ## Recorrido de revisión
 
+Pulsa **?** junto a **Mapa del catálogo** para interpretar PC1, PC2 y PC3. La guía muestra qué rasgos destacan en cada eje y qué porcentaje de la variación explica para la configuración activa.
+
 1. Con el modelo inicial, girar el mapa, usar la rueda para acercar y seleccionar un punto. El contador muestra 5.973 de 89.583 pistas inicialmente. Se dibuja una de cada quince en orden del CSV y se añaden las selecciones de búsqueda. Los perfiles resaltan los puntos del grupo dentro de esa muestra.
 2. Buscar **Blinding Lights** de The Weeknd. Abrir el cluster 5 para consultar medias, etiquetas, popularidad y pistas representativas. Probar las pestañas **Artistas** con Arctic Monkeys y **Géneros** con reggaeton.
 3. Buscar en **Álbumes** el disco **Favourite Worst Nightmare**. Se observan 11 pistas en dos grupos. Probar **Aquamosh** de Plastilina Mosh. Hay diez pistas en tres grupos y una dispersión de 1,78 frente a 2,20 de mediana aleatoria.

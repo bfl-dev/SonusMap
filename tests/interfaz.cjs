@@ -8,6 +8,13 @@ async function run() {
     resources: "usable",
     runScripts: "dangerously",
     beforeParse(w) {
+      // jsdom no implementa la presentación modal nativa.
+      w.HTMLDialogElement.prototype.showModal ??= function () {
+        this.open = true;
+      };
+      w.HTMLDialogElement.prototype.close ??= function () {
+        this.open = false;
+      };
       w.fetch = (url) => fetch(new URL(url, w.location.href));
       w.ResizeObserver = class {
         constructor(f) {
@@ -34,6 +41,18 @@ async function run() {
     throw Error($("#detail").textContent);
   };
   await esperar(() => $(".result"));
+  const comprobarAyuda = (total, texto) => {
+    const detalle = $("#detail").textContent;
+    $("#axesOpen").click();
+    assert.ok($("#axesDialog").open);
+    assert.equal(d.querySelectorAll("#axesBody dt").length, 3);
+    assert.ok($("#axesBody").textContent.includes(total));
+    assert.match($("#axesBody dd:last-child").textContent, texto);
+    $("#axesClose").click();
+    assert.ok(!$("#axesDialog").open);
+    assert.equal($("#detail").textContent, detalle);
+  };
+  comprobarAyuda("74,48 %", /tempo/);
   assert.ok(canvas.toBuffer("image/png").length > 30000);
   const buscar = (kind, q) => {
     $('[data-kind="' + kind + '"]').click();
@@ -68,10 +87,12 @@ async function run() {
     );
   };
   await cambiar("km95");
+  comprobarAyuda("61,82 %", /voz hablada/);
   assert.match($("#detail").textContent, /Aquamosh.*2.14.*2.63.*6.4 %/);
   await cambiar("gm65");
   assert.match($("#methodBody").textContent, /Mezcla gaussiana/);
   await cambiar("km65f");
+  comprobarAyuda("74,77 %", /tempo/);
   assert.equal($("#totalTracks").textContent.replace(/\D/g, ""), "88731");
   for (const id of ["color", "shape", "size"]) {
     $("#" + id).selectedIndex = 1;
