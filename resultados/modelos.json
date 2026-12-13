@@ -1,0 +1,762 @@
+[
+  {
+    "id": "km94",
+    "espacio": "9",
+    "k": 4,
+    "features": [
+      "danceability",
+      "energy",
+      "loudness",
+      "speechiness",
+      "acousticness",
+      "instrumentalness",
+      "liveness",
+      "valence",
+      "tempo"
+    ],
+    "filtered": false,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 4,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.31915256194467495,
+      0.15991478344846355,
+      0.13912990204243683
+    ],
+    "common": 0.17319730119658175,
+    "db": 1.6948695824718922,
+    "silhouette": 0.16795870904480428
+  },
+  {
+    "id": "km95",
+    "espacio": "9",
+    "k": 5,
+    "features": [
+      "danceability",
+      "energy",
+      "loudness",
+      "speechiness",
+      "acousticness",
+      "instrumentalness",
+      "liveness",
+      "valence",
+      "tempo"
+    ],
+    "filtered": false,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 5,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.31915256194467495,
+      0.15991478344846355,
+      0.13912990204243683
+    ],
+    "common": 0.1682561488187867,
+    "db": 1.5167315396790415,
+    "silhouette": 0.17821587561765212
+  },
+  {
+    "id": "km96",
+    "espacio": "9",
+    "k": 6,
+    "features": [
+      "danceability",
+      "energy",
+      "loudness",
+      "speechiness",
+      "acousticness",
+      "instrumentalness",
+      "liveness",
+      "valence",
+      "tempo"
+    ],
+    "filtered": false,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 6,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.31915256194467495,
+      0.15991478344846355,
+      0.13912990204243683
+    ],
+    "common": 0.18127119472781644,
+    "db": 1.444321937748794,
+    "silhouette": 0.190083925911923
+  },
+  {
+    "id": "km97",
+    "espacio": "9",
+    "k": 7,
+    "features": [
+      "danceability",
+      "energy",
+      "loudness",
+      "speechiness",
+      "acousticness",
+      "instrumentalness",
+      "liveness",
+      "valence",
+      "tempo"
+    ],
+    "filtered": false,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 7,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.31915256194467495,
+      0.15991478344846355,
+      0.13912990204243683
+    ],
+    "common": 0.1902749291090566,
+    "db": 1.3837382038772081,
+    "silhouette": 0.1939032158779075
+  },
+  {
+    "id": "km98",
+    "espacio": "9",
+    "k": 8,
+    "features": [
+      "danceability",
+      "energy",
+      "loudness",
+      "speechiness",
+      "acousticness",
+      "instrumentalness",
+      "liveness",
+      "valence",
+      "tempo"
+    ],
+    "filtered": false,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 8,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.31915256194467495,
+      0.15991478344846355,
+      0.13912990204243683
+    ],
+    "common": 0.17049218864218732,
+    "db": 1.3885360866606575,
+    "silhouette": 0.17863211515881325
+  },
+  {
+    "id": "km64",
+    "espacio": "6",
+    "k": 4,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": false,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 4,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.3609252431995871,
+      0.23367592573064047,
+      0.1501964893383743
+    ],
+    "common": 0.21745321403819806,
+    "db": 1.4596008262448965,
+    "silhouette": 0.22469346386731914
+  },
+  {
+    "id": "km65",
+    "espacio": "6",
+    "k": 5,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": false,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 5,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.3609252431995871,
+      0.23367592573064047,
+      0.1501964893383743
+    ],
+    "common": 0.23107275831763763,
+    "db": 1.3569487005654484,
+    "silhouette": 0.23061759936001802
+  },
+  {
+    "id": "km66",
+    "espacio": "6",
+    "k": 6,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": false,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 6,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.3609252431995871,
+      0.23367592573064047,
+      0.1501964893383743
+    ],
+    "common": 0.21579381946708995,
+    "db": 1.3326952697301655,
+    "silhouette": 0.21778700915179755
+  },
+  {
+    "id": "km67",
+    "espacio": "6",
+    "k": 7,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": false,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 7,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.3609252431995871,
+      0.23367592573064047,
+      0.1501964893383743
+    ],
+    "common": 0.2026783141343103,
+    "db": 1.400266572573257,
+    "silhouette": 0.2031256708135163
+  },
+  {
+    "id": "km68",
+    "espacio": "6",
+    "k": 8,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": false,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 8,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.3609252431995871,
+      0.23367592573064047,
+      0.1501964893383743
+    ],
+    "common": 0.19220649464028558,
+    "db": 1.3817516591842736,
+    "silhouette": 0.19747581271196554
+  },
+  {
+    "id": "gm64",
+    "espacio": "6",
+    "k": 4,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": false,
+    "algo": "Mezcla gaussiana",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "covariance_type": "full",
+      "init_params": "kmeans",
+      "max_iter": 200,
+      "means_init": null,
+      "n_components": 4,
+      "n_init": 2,
+      "precisions_init": null,
+      "random_state": 42,
+      "reg_covar": 1e-06,
+      "tol": 0.001,
+      "verbose": 0,
+      "verbose_interval": 10,
+      "warm_start": false,
+      "weights_init": null
+    },
+    "pcaExplained": [
+      0.3609252431995871,
+      0.23367592573064047,
+      0.1501964893383743
+    ],
+    "common": 0.0232896781072637,
+    "db": 2.517501198455415,
+    "silhouette": 0.020833407117360883
+  },
+  {
+    "id": "gm65",
+    "espacio": "6",
+    "k": 5,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": false,
+    "algo": "Mezcla gaussiana",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "covariance_type": "full",
+      "init_params": "kmeans",
+      "max_iter": 200,
+      "means_init": null,
+      "n_components": 5,
+      "n_init": 2,
+      "precisions_init": null,
+      "random_state": 42,
+      "reg_covar": 1e-06,
+      "tol": 0.001,
+      "verbose": 0,
+      "verbose_interval": 10,
+      "warm_start": false,
+      "weights_init": null
+    },
+    "pcaExplained": [
+      0.3609252431995871,
+      0.23367592573064047,
+      0.1501964893383743
+    ],
+    "common": 0.0024715464808080334,
+    "db": 7.899262982779762,
+    "silhouette": 0.00439729801156497
+  },
+  {
+    "id": "gm66",
+    "espacio": "6",
+    "k": 6,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": false,
+    "algo": "Mezcla gaussiana",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "covariance_type": "full",
+      "init_params": "kmeans",
+      "max_iter": 200,
+      "means_init": null,
+      "n_components": 6,
+      "n_init": 2,
+      "precisions_init": null,
+      "random_state": 42,
+      "reg_covar": 1e-06,
+      "tol": 0.001,
+      "verbose": 0,
+      "verbose_interval": 10,
+      "warm_start": false,
+      "weights_init": null
+    },
+    "pcaExplained": [
+      0.3609252431995871,
+      0.23367592573064047,
+      0.1501964893383743
+    ],
+    "common": -0.029338610028858667,
+    "db": 7.460833703158645,
+    "silhouette": -0.030075770648021617
+  },
+  {
+    "id": "gm67",
+    "espacio": "6",
+    "k": 7,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": false,
+    "algo": "Mezcla gaussiana",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "covariance_type": "full",
+      "init_params": "kmeans",
+      "max_iter": 200,
+      "means_init": null,
+      "n_components": 7,
+      "n_init": 2,
+      "precisions_init": null,
+      "random_state": 42,
+      "reg_covar": 1e-06,
+      "tol": 0.001,
+      "verbose": 0,
+      "verbose_interval": 10,
+      "warm_start": false,
+      "weights_init": null
+    },
+    "pcaExplained": [
+      0.3609252431995871,
+      0.23367592573064047,
+      0.1501964893383743
+    ],
+    "common": -0.00603403390894221,
+    "db": 6.979218400407805,
+    "silhouette": -0.008654884983100089
+  },
+  {
+    "id": "gm68",
+    "espacio": "6",
+    "k": 8,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": false,
+    "algo": "Mezcla gaussiana",
+    "seed": 42,
+    "count": 89583,
+    "params": {
+      "covariance_type": "full",
+      "init_params": "kmeans",
+      "max_iter": 200,
+      "means_init": null,
+      "n_components": 8,
+      "n_init": 2,
+      "precisions_init": null,
+      "random_state": 42,
+      "reg_covar": 1e-06,
+      "tol": 0.001,
+      "verbose": 0,
+      "verbose_interval": 10,
+      "warm_start": false,
+      "weights_init": null
+    },
+    "pcaExplained": [
+      0.3609252431995871,
+      0.23367592573064047,
+      0.1501964893383743
+    ],
+    "common": -0.003893278579495208,
+    "db": 4.592412108941026,
+    "silhouette": 0.0011486596918236275
+  },
+  {
+    "id": "km64f",
+    "espacio": "6f",
+    "k": 4,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": true,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 88731,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 4,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.3631126448596044,
+      0.23360195318323676,
+      0.15100723276515451
+    ],
+    "common": 0.21190013187668855,
+    "db": 1.4357697325817593,
+    "silhouette": null
+  },
+  {
+    "id": "km65f",
+    "espacio": "6f",
+    "k": 5,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": true,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 88731,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 5,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.3631126448596044,
+      0.23360195318323676,
+      0.15100723276515451
+    ],
+    "common": 0.2306414909862366,
+    "db": 1.3571349004431954,
+    "silhouette": null
+  },
+  {
+    "id": "km66f",
+    "espacio": "6f",
+    "k": 6,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": true,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 88731,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 6,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.3631126448596044,
+      0.23360195318323676,
+      0.15100723276515451
+    ],
+    "common": 0.21542250953509637,
+    "db": 1.3307281047043398,
+    "silhouette": null
+  },
+  {
+    "id": "km67f",
+    "espacio": "6f",
+    "k": 7,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": true,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 88731,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 7,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.3631126448596044,
+      0.23360195318323676,
+      0.15100723276515451
+    ],
+    "common": 0.20268502095778643,
+    "db": 1.396734805075667,
+    "silhouette": null
+  },
+  {
+    "id": "km68f",
+    "espacio": "6f",
+    "k": 8,
+    "features": [
+      "danceability",
+      "energy",
+      "tempo",
+      "acousticness",
+      "instrumentalness",
+      "valence"
+    ],
+    "filtered": true,
+    "algo": "K-Means",
+    "seed": 42,
+    "count": 88731,
+    "params": {
+      "algorithm": "lloyd",
+      "copy_x": true,
+      "init": "k-means++",
+      "max_iter": 300,
+      "n_clusters": 8,
+      "n_init": 10,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "pcaExplained": [
+      0.3631126448596044,
+      0.23360195318323676,
+      0.15100723276515451
+    ],
+    "common": 0.19168667001038875,
+    "db": 1.3754459355782238,
+    "silhouette": null
+  }
+]
