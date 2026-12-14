@@ -2,7 +2,7 @@
 
 Explorador de canciones y álbumes para Ingeniería de Datos. Agrupa pistas por sus descriptores musicales, permite comparar 20 configuraciones preentrenadas y sitúa las pistas disponibles de un álbum frente a conjuntos aleatorios del mismo tamaño.
 
-**Resultado principal.** De 114.000 filas quedan 89.583 canciones únicas válidas. K-Means con seis variables y cinco grupos en el catálogo completo alcanza una silueta de 0,2306 sobre 4.000 pistas. La separación es modesta y la partición es estable (ARI ≥ 0,985 en las repeticiones). El mapa PCA explica el 74,48 % de la varianza. Los géneros y la popularidad solo aportan contexto. Ver [informe, comparación por etapas, perfiles y casos](docs/experimentos.md).
+**Resultado principal.** De 114.000 filas quedan 89.583 canciones únicas válidas. K-Means con seis variables y cinco grupos en el catálogo completo alcanza una silueta de 0,2306 sobre 4.000 pistas. La separación es modesta y la partición es estable (ARI ≥ 0,985 en las repeticiones). Supera a una referencia con columnas permutadas (silueta nula 0,151), con el mayor exceso de seis variables entre k=2 y k=8. Depende de la escala: con cuantiles normales la partición cambia (ARI 0,26). La mezcla gaussiana no muestra un mínimo de BIC en ese rango. El mapa PCA explica el 74,48 % de la varianza. Los géneros y la popularidad solo aportan contexto. Ver [informe, comparación por etapas, perfiles y casos](docs/experimentos.md).
 
 ## Abrir la app
 
@@ -49,14 +49,14 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/01_auditoria.ipynb
 python app.py
 ```
 
-El pipeline regenera los resultados y archivos de la aplicación. La primera ejecución de UMAP puede tardar por la compilación de Numba. Las bibliotecas numéricas, el hardware y los empates pueden introducir variaciones pequeñas o permutar etiquetas.
+El pipeline regenera los resultados y archivos de la aplicación. La primera ejecución de UMAP puede tardar por la compilación de Numba. La etapa final de sensibilidad (rango de k, referencia nula, BIC y escalas) tarda unos tres minutos con un hilo. Las bibliotecas numéricas, el hardware y los empates pueden introducir variaciones pequeñas o permutar etiquetas.
 
 | Archivo | Función |
 |---|---|
 | [01_auditoria.ipynb](notebooks/01_auditoria.ipynb) | Diagnóstico de calidad, distribución, correlaciones y criterio de filtrado |
 | [02_modelado.ipynb](notebooks/02_modelado.ipynb) | Compara las corridas, reentrena el modelo principal y comprueba vecindarios y álbumes |
-| [sonusmap](sonusmap) | Lectura y limpieza, entrenamiento, referencias aleatorias y validación |
-| [resultados](resultados) | Parámetros, métricas, perfiles, ID de evaluación y mapas PCA y UMAP de la muestra |
+| [sonusmap](sonusmap) | Lectura y limpieza, entrenamiento, referencias aleatorias, validación y controles de sensibilidad |
+| [resultados](resultados) | Parámetros, métricas, perfiles, ID de evaluación y mapas PCA y UMAP de la muestra y controles de sensibilidad |
 | [build](build) | JSON comprimido para la app. El pipeline también guarda localmente el catálogo y por ajuste un archivo joblib con escalador, modelo y PCA |
 | [web](web) | Adaptación del HTML, CSS y JavaScript del [PoC original](https://sonusmap-poc.jazzylime7.chatgpt.site) al catálogo y experimentos locales |
 

@@ -57,3 +57,19 @@ class TestPipeline(unittest.TestCase):
         self.assertAlmostEqual(percentil, 4.4)
         chico = albumes[self.df.album_name.eq("Random Access Memories")].iloc[0]
         self.assertEqual(stats[str(chico)][1:], [None, None])
+
+    def test_sensibilidad(self):
+        sens = json.loads(Path("resultados/sensibilidad.json").read_text())
+        modelos = {m["id"]: m for m in cargar("modelos")}
+        for espacio in ("6", "9"):
+            rango, nula = sens["rango"][espacio], sens["nula"][espacio]
+            self.assertEqual([r["k"] for r in rango], list(range(2, 9)))
+            for r, maximo in zip(rango, nula["maximo"]):
+                self.assertGreater(r["silhouette"], maximo)
+                if r["k"] >= 4:
+                    self.assertAlmostEqual(
+                        r["silhouette"], modelos[f"km{espacio}{r['k']}"]["silhouette"])
+        exceso = [r["silhouette"] - m for r, m in zip(sens["rango"]["6"], sens["nula"]["6"]["media"])]
+        self.assertEqual(int(np.argmax(exceso)) + 2, 5)
+        self.assertTrue(all(m["converged"] for m in sens["mezcla"]))
+        self.assertEqual(len(sens["escalas"]), 2)

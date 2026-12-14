@@ -2,6 +2,6 @@
 import subprocess
 import sys
 
-for etapa in ("modelos", "albumes", "validar"):
+for etapa in ("modelos", "albumes", "validar", "sensibilidad"):
     print(f"Ejecutando {etapa}…", flush=True)
     subprocess.run([sys.executable, "-m", f"sonusmap.{etapa}"], check=True)
