@@ -2,7 +2,7 @@
 
 **Pregunta.** ¿Qué distingue a los grupos de canciones y cuánto cambia la distribución de las pistas de un álbum si modificamos la representación, el modelo o la cobertura?
 
-**Decisión.** Abrimos el explorador con K-Means, cinco grupos, seis variables y las 89.583 canciones limpias. Es el máximo de silueta entre las alternativas del catálogo completo. La separación es modesta y hay solapamiento. La solución es estable y permite distinguir dos tipos de instrumentalidad que se perderían al describir las canciones solo por su energía.
+**Decisión.** Abrimos el explorador con K-Means, cinco grupos, seis variables y las 89.583 canciones limpias. Es el máximo de silueta entre las 20 configuraciones guardadas (k de 4 a 8) y el mayor exceso sobre una referencia con columnas permutadas para seis variables entre k=2 y k=8. Con k=2 la silueta bruta es mayor, pero solo separa canciones enérgicas de acústicas. La separación es modesta y hay solapamiento, y los grupos dependen de la escala elegida (sección [Controles de sensibilidad](#controles-de-sensibilidad)). La solución es estable y permite distinguir dos tipos de instrumentalidad que se perderían al describir las canciones solo por su energía.
 
 ## 1. Auditar antes de entrenar
 
@@ -63,10 +63,10 @@ KM representa K-Means y GM la mezcla. El dígito tras el algoritmo indica dimens
 
 ![Silueta en cada etapa. El panel de escenarios usa la muestra común B.](comparacion.png)
 
-1. **Variables.** KM6 mejora la silueta A en los cinco k. A k=5 pasa de 0,1782 a 0,2306 y el ARI entre particiones es 0,661. KM9 dedica 1.098 pistas a un grupo con habla media 0,83 y presencia en vivo 0,67 (ejemplo cercano al centro, *Arizona* de Jessi Campbell). A k=7 separa también 6.213 con liveness media 0,74. KM6 pierde esa distinción pero a k=5 ya distingue instrumentalidad de baja y alta energía. No es posible atribuir el cambio a una sola de las tres columnas retiradas juntas.
-2. **Algoritmo.** La mezcla completa con seis variables es estable a k=5, pero sus componentes 1 y 3 tienen energía 0,60 y 0,59 y tempo 120,6 en ambos. Separan valores muy bajos de instrumentalidad en grupos de 45.151 y 6.914 pistas. Esta estructura de densidades es difícil de distinguir por proximidad al promedio. La silueta cerca de cero y el DB alto favorecen K-Means para este explorador basado en distancia. Estas métricas favorecen grupos compactos y no evalúan la verosimilitud de la mezcla.
+1. **Variables.** KM6 mejora la silueta A en los cinco k. A k=5 pasa de 0,1782 a 0,2306 y el ARI entre particiones es 0,661. KM9 dedica 1.098 pistas a un grupo con habla media 0,83 y presencia en vivo 0,67 (ejemplo cercano al centro, *Arizona* de Jessi Campbell). A k=7 separa también 6.213 con liveness media 0,74. KM6 pierde esa distinción pero a k=5 ya distingue instrumentalidad de baja y alta energía. No es posible atribuir el cambio a una sola de las tres columnas retiradas juntas. Con menos dimensiones la silueta tiende a subir, así que la comparación bruta no basta. Frente a la referencia con columnas permutadas, a k=5 el exceso es 0,080 con seis variables y 0,042 con nueve, de modo que la ventaja se mantiene al descontar ese efecto. El bloque de seis tampoco se eligió solo por la métrica: retira la sonoridad, redundante con la energía (r = 0,759), y el habla y la presencia en vivo, que en KM9 forman grupos de formato de grabación más que de carácter musical.
+2. **Algoritmo.** La mezcla completa con seis variables es estable a k=5, pero sus componentes 1 y 3 tienen energía 0,60 y 0,59 y tempo 120,6 en ambos. Separan valores muy bajos de instrumentalidad en grupos de 45.151 y 6.914 pistas. Esta estructura de densidades es difícil de distinguir por proximidad al promedio. La silueta cerca de cero y el DB alto favorecen K-Means para este explorador basado en distancia. Estas métricas favorecen grupos compactos y no evalúan la verosimilitud de la mezcla. Por eso medimos también su criterio propio. El BIC baja de forma continua de k=2 a k=8 (de 1.277.336 a 539.469), sin mínimo en el rango: la densidad pide más componentes y no respalda ninguna mezcla de cinco. La elección de K-Means responde al uso basado en distancias del explorador, no a que la mezcla ajuste peor la densidad.
 3. **Escenario.** A k=5 la silueta B cambia de 0,2311 a 0,2306 y el ARI en las 88.731 comunes es 0,987. El filtro no aporta una mejora que justifique perder cobertura. Aunque el habla queda fuera de las seis dimensiones, excluir filas modifica las medias y escalas.
-4. **Cantidad.** Cuatro grupos dan una silueta cercana pero peor DB. Seis reducen DB de 1,357 a 1,333 y separan dos perfiles enérgicos de aproximadamente 108 y 163 BPM. Se pierde silueta y algo de estabilidad al submuestrear. Elegimos cinco para mantener un perfil de alta energía fácil de recorrer y una distinción instrumental explícita. Ningún grupo de la opción elegida baja del 7 %.
+4. **Cantidad.** Con k=2 y k=3, calculados aparte en los controles de sensibilidad, la silueta de KM6 es 0,2763 y 0,2132. k=2 divide 63.594 canciones enérgicas de 25.989 acústicas, pero las columnas permutadas ya alcanzan 0,2313 con ese k. Cuatro grupos dan una silueta cercana pero peor DB. Seis reducen DB de 1,357 a 1,333 y separan dos perfiles enérgicos de aproximadamente 108 y 163 BPM. Se pierde silueta y algo de estabilidad al submuestrear. Elegimos cinco para mantener un perfil de alta energía fácil de recorrer y una distinción instrumental explícita. Ningún grupo de la opción elegida baja del 7 %.
 
 ### Estabilidad
 
@@ -80,6 +80,51 @@ ARI contra el ajuste de semilla 42, prediciendo siempre sobre todas las cancione
 | KM9 k=7 | 0,992 | 0,993 | 0,987 | 0,985 |
 | KM6f k=5 | 0,998 | 0,994 | 0,997 | 0,986 |
 | GM6 k=5 | 1,000 | 0,997 | 0,987 | 0,993 |
+
+### Controles de sensibilidad
+
+[sensibilidad.py](../sonusmap/sensibilidad.py) completa la comparación sin cambiar las 20 configuraciones de la app. Los resultados están en [sensibilidad.json](../resultados/sensibilidad.json) y en el segundo cuaderno. Se usan los mismos ajustes de K-Means y la muestra A.
+
+**Referencia nula.** Permutamos cada columna estandarizada por separado. Así se conserva cada distribución marginal y se rompe la relación entre variables. Ajustamos K-Means con cada k y medimos la silueta en la misma muestra. Repetimos con cinco permutaciones (semillas 42 a 46). El exceso es la silueta observada menos la media nula. Permite comparar bloques de distinta dimensión porque la nula tiene la misma dimensión y las mismas marginales.
+
+| Bloque | k | Silueta | Nula media | Nula máx. | Exceso | DB | Grupo menor |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| KM6 | 2 | 0,2763 | 0,2313 | 0,2350 | 0,0450 | 1,523 | 29,0 % |
+| KM6 | 3 | 0,2132 | 0,1806 | 0,1848 | 0,0327 | 1,562 | 24,7 % |
+| KM6 | 4 | 0,2247 | 0,1619 | 0,1648 | 0,0628 | 1,460 | 8,6 % |
+| KM6 | **5** | **0,2306** | 0,1511 | 0,1546 | **0,0795** | 1,357 | 7,4 % |
+| KM6 | 6 | 0,2178 | 0,1477 | 0,1508 | 0,0701 | 1,333 | 7,4 % |
+| KM6 | 7 | 0,2031 | 0,1458 | 0,1488 | 0,0574 | 1,400 | 7,1 % |
+| KM6 | 8 | 0,1975 | 0,1499 | 0,1560 | 0,0476 | 1,382 | 7,1 % |
+| KM9 | 2 | 0,2604 | 0,1441 | 0,1706 | 0,1163 | 1,580 | 25,2 % |
+| KM9 | 3 | 0,1608 | 0,1223 | 0,1271 | 0,0385 | 1,906 | 21,8 % |
+| KM9 | 4 | 0,1680 | 0,1251 | 0,1348 | 0,0428 | 1,695 | 7,8 % |
+| KM9 | 5 | 0,1782 | 0,1360 | 0,1417 | 0,0422 | 1,517 | 1,2 % |
+| KM9 | 6 | 0,1901 | 0,1278 | 0,1443 | 0,0623 | 1,444 | 1,2 % |
+| KM9 | 7 | 0,1939 | 0,1272 | 0,1313 | 0,0667 | 1,384 | 1,2 % |
+| KM9 | 8 | 0,1786 | 0,1199 | 0,1217 | 0,0588 | 1,389 | 1,2 % |
+
+![Silueta observada y nula por k, y exceso sobre la referencia.](sensibilidad.png)
+
+- En todos los casos la silueta observada supera el máximo de las cinco permutaciones. Hay estructura conjunta, pero buena parte del valor (0,15 de 0,23 en la opción elegida) se explica por la forma de las marginales, sobre todo por la instrumentalidad concentrada en cero.
+- Con seis variables, el exceso es máximo en k=5. Con nueve, el mayor exceso de todo el estudio aparece en k=2 (0,116), con el mismo corte entre 67.031 canciones enérgicas y 22.552 acústicas de baja sonoridad. Es una división real, pero demasiado gruesa para perfilar el catálogo, y con dos grupos no existiría la distinción instrumental.
+
+**Mezcla gaussiana.** Mismos ajustes que GM6 (covarianza completa, dos inicios, convergencia exigida en todos los k).
+
+| k | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| BIC | 1.277.336 | 658.933 | 614.684 | 579.954 | 569.159 | 551.131 | 539.469 |
+
+AIC sigue el mismo orden. El BIC no tiene mínimo en el rango y no ofrece un k propio dentro de él.
+
+**Escala de la instrumentalidad.** Repetimos KM6 k=5 cambiando solo la transformación previa al escalado. La silueta se mide en cada espacio y no es comparable con 0,2306. El ARI se calcula contra la partición elegida.
+
+| Variante | Silueta | DB | ARI | Tamaños | Instrumental medio por grupo |
+|---|---:|---:|---:|---|---|
+| log10(instrumentalidad + 0,001) | 0,2083 | 1,455 | 0,761 | 19282 · 18418 · 15537 · 27889 · 8457 | 0,003 · 0,005 · 0,572 · 0,017 · 0,701 |
+| Cuantiles a normal en las seis | 0,2141 | 1,478 | 0,261 | 17195 · 12481 · 16563 · 18534 · 24810 | 0,000 · 0,003 · 0,361 · 0,274 · 0,176 |
+
+La transformación logarítmica conserva en buena parte la partición y los dos grupos instrumentales. La transformación por cuantiles reparte la instrumentalidad entre tres grupos y produce otra partición. La estabilidad del apartado anterior se refiere a la inicialización y al submuestreo, no a la escala. Los grupos de SonusMap describen el espacio estandarizado elegido y no una estructura independiente de esa decisión.
 
 ## 3. Perfiles y pistas representativas
 
