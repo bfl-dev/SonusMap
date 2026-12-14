@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="SonusMap: proyecto universitario para explorar similitudes musicales mediante clustering y un mapa 3D."
+    />
+    <title>SonusMap · Explorador musical</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="SonusMap inicio"
+        ><span class="brandmark">≋</span>Sonus<span>Map</span></a
+      ><span class="project-tag">INGENIERÍA DE DATOS <i></i> 2026</span
+      ><button id="methodOpen" class="quiet">
+        Sobre el modelo <span>↗</span>
+      </button>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <div class="eyebrow">
+            <span class="live-dot"></span> EXPLORADOR MUSICAL
+          </div>
+          <h1>Encuentra conexiones.<br /><span>Escucha con los ojos.</span></h1>
+          <p>
+            Cada punto es una canción. Explora sus similitudes, descubre
+            grupos<br class="desktop" />
+            y sigue el recorrido de un álbum por el mapa.
+          </p>
+        </div>
+        <div class="intro-stats">
+          <div>
+            <strong id="totalTracks">—</strong><span>canciones reales</span>
+          </div>
+          <div>
+            <strong id="totalClusters">—</strong><span>clusters sonoros</span>
+          </div>
+          <div><strong>3D</strong><span>proyección PCA</span></div>
+        </div>
+      </section>
+      <div class="controls">
+        <label>Modelo guardado<select id="config" disabled></select></label>
+        <label
+          >Color<select id="color">
+            <option value="cluster">Cluster</option>
+            <option value="1">Energía</option>
+            <option value="7">Valencia</option>
+          </select></label
+        >
+        <label
+          >Tamaño<select id="size">
+            <option value="fixed">Uniforme</option>
+            <option value="pop">Popularidad</option>
+          </select></label
+        >
+        <label
+          >Forma<select id="shape">
+            <option value="fixed">Círculo</option>
+            <option value="mode">Modo musical</option>
+          </select></label
+        >
+        <button id="resetStyle" class="quiet">Restablecer ↺</button>
+      </div>
+      <div id="message" role="status">Cargando catálogo y proyección…</div>
+      <section class="workspace" aria-label="Explorador de canciones">
+        <aside class="search-panel">
+          <div class="panel-heading">
+            <h2>Busca una conexión</h2>
+            <span>01</span>
+          </div>
+          <label class="searchbox"
+            ><span aria-hidden="true">⌕</span
+            ><input
+              id="search"
+              type="search"
+              placeholder="Canción, artista, álbum o género…"
+              aria-label="Buscar canción, artista, álbum o género"
+              autocomplete="off"
+            /><kbd>/</kbd></label
+          >
+          <div class="search-tabs" role="group" aria-label="Tipo de búsqueda">
+            <button data-kind="track" aria-pressed="true" class="active">
+              Canciones</button
+            ><button data-kind="artist" aria-pressed="false">Artistas</button
+            ><button data-kind="album" aria-pressed="false">Álbumes</button
+            ><button data-kind="genre" aria-pressed="false">Géneros</button>
+          </div>
+          <div class="results-heading">
+            <span id="resultsLabel">EXPLORA EL CATÁLOGO</span
+            ><span id="resultCount"></span>
+          </div>
+          <div id="results" class="results"></div>
+          <div class="search-note">
+            <span>↗</span>
+            <p>
+              Elige un álbum para seguir todas sus pistas disponibles entre los
+              clusters.
+            </p>
+          </div>
+        </aside>
+        <div class="map-column">
+          <div class="map-top">
+            <div>
+              <span class="eyebrow">ESPACIO DE SIMILITUD</span>
+              <h2>
+                Mapa del catálogo
+                <button
+                  id="axesOpen"
+                  aria-label="¿Qué significan PC1, PC2 y PC3?"
+                  title="Cómo leer los ejes del mapa"
+                  aria-haspopup="dialog"
+                  aria-controls="axesDialog"
+                  disabled
+                >
+                  ?
+                </button>
+                <span id="mapCount"></span>
+              </h2>
+            </div>
+            <span class="data-badge"
+              ><span class="live-dot"></span> Datos reales</span
+            >
+          </div>
+          <div class="map-stage" id="mapStage">
+            <canvas
+              id="map"
+              tabindex="0"
+              role="img"
+              aria-label="Mapa tridimensional de canciones. Arrastra para rotar, usa la rueda o los botones para acercar. Selecciona canciones mediante el buscador o los puntos."
+            ></canvas>
+            <div class="map-caption">
+              <span class="small-dot"></span
+              ><span id="mapStatus">Vista global · todos los clusters</span>
+            </div>
+            <div class="map-guide">
+              ARRASTRA PARA ROTAR <span>·</span> RUEDA PARA ZOOM
+            </div>
+            <div class="map-tools">
+              <button
+                id="rotate"
+                aria-label="Activar rotación automática"
+                aria-pressed="false"
+                title="Rotación automática"
+              >
+                ↻</button
+              ><span></span><button id="zoomIn" aria-label="Acercar">+</button
+              ><button id="zoomOut" aria-label="Alejar">−</button><span></span
+              ><button
+                id="resetCamera"
+                aria-label="Restablecer cámara"
+                title="Restablecer cámara"
+              >
+                ⌖
+              </button>
+            </div>
+            <div id="tooltip" role="status" class="tooltip" hidden></div>
+          </div>
+          <div id="key"></div>
+          <div class="legend-heading">
+            <span>PERFILES DE CLUSTER</span
+            ><button id="clearSelection" class="quiet">
+              Limpiar selección ↗
+            </button>
+          </div>
+          <div id="legend" class="legend"></div>
+          <p class="map-footnote">
+            Puntos cercanos sugieren similitud. La proyección conserva
+            <strong id="variance">—</strong> de la varianza y puede distorsionar
+            las distancias originales.
+          </p>
+        </div>
+        <aside class="detail-panel" id="detail" aria-live="polite"></aside>
+      </section>
+      <footer>
+        <span
+          ><span class="live-dot"></span>
+          <span id="sourceSummary">Cargando catálogo…</span></span
+        ><span
+          >Género y popularidad: solo interpretación
+          <span class="footer-sep">/</span> SonusMap · Proyecto
+          universitario</span
+        >
+      </footer>
+    </main>
+    <dialog id="axesDialog" aria-labelledby="axesTitle">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">GUÍA DEL MAPA 3D</div>
+          <h2 id="axesTitle">¿Qué significan PC1, PC2 y PC3?</h2>
+        </div>
+        <button id="axesClose" aria-label="Cerrar guía del mapa" autofocus>
+          ×
+        </button>
+      </div>
+      <p>
+        PC significa <strong>componente principal</strong>. Para dibujar cada
+        canción en tres dimensiones, el análisis de componentes principales
+        (PCA) combina sus rasgos musicales en tres ejes. PC1 recoge la mayor
+        variación entre canciones. PC2 y PC3 recogen otras diferencias.
+      </p>
+      <div id="axesBody"></div>
+      <p>
+        <strong>¿Dos puntos cercanos suenan parecido?</strong> Es una pista. Al
+        reducir las dimensiones, algunas canciones parecen más cercanas de lo
+        que son. Los grupos y la dispersión de cada álbum se calculan con los
+        rasgos originales estandarizados, antes de dibujar el mapa.
+      </p>
+    </dialog>
+    <dialog id="methodDialog">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">SONUSMAP / INGENIERÍA DE DATOS</div>
+          <h2>Qué hay detrás del mapa</h2>
+        </div>
+        <button id="methodClose" aria-label="Cerrar explicación">×</button>
+      </div>
+      <div id="methodBody"></div>
+    </dialog>
+    <noscript>Activa JavaScript para explorar el mapa de SonusMap.</noscript>
+  </body>
+</html>
